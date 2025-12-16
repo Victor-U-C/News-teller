@@ -33,7 +33,7 @@ st.markdown(
 )
 
 # ====== Header ======
-st.markdown("<h1 style='text-align:center;color:#0077ff;'>News and sports reader</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align:center;color:#0077ff;'>Sports reader</h1>", unsafe_allow_html=True)
 
 # ====== Sidebar: TTS Language ======
 st.sidebar.subheader("🔊 TTS Language")
@@ -44,7 +44,7 @@ st.session_state["tts_language"] = st.sidebar.selectbox(
 )
 
 # ====== Chat UI ======
-st.subheader("💬Lets talk about News & Sports")
+st.subheader("💬Lets talk about Sports")
 
 # Show chat history
 for msg in st.session_state["chat_history"]:
@@ -66,10 +66,10 @@ if st.button("🚀 Send"):
 
         # System prompt: only answer news & sports
         system_prompt = (
-            "You are a someone who gives reports about news and sports, a helpful AI. "
-            "You only answer questions about **news** or **sports**. "
+            "You are a someone who gives reports about sports, a helpful AI. "
+            "You only answer questions about **sports**. "
             "If the user asks about other topics, politely respond: "
-            "'⚠️ Sorry, I can only answer questions related to news or sports.'"
+            "'⚠️ Sorry, I can only answer questions related to sports.'"
         )
 
         messages = [{"role": "system", "content": system_prompt}] + st.session_state["chat_history"]
@@ -105,3 +105,4 @@ if st.button("🚀 Send"):
 # Play last TTS if exists
 if st.session_state.get("last_tts_audio"):
     st.audio(st.session_state["last_tts_audio"], format="audio/mp3")
+
